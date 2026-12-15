@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcular Presupuesto - Guía Colima</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="presupuesto.css">
+</head>
+<body>
+    <header>
+        <h1>CALCULAR PRESUPUESTO</h1>
+        <p>Personaliza tu viaje por Colima y calcula el gasto de gasolina desde tu ubicación, hospedaje, comidas y entradas.</p>
+    </header>
+
+    <main class="contenedor-calc">
+        <div class="campo">
+            <label for="selectDestino"><strong>1. Elige tu destino:</strong></label>
+            <select id="selectDestino">
+                <option value="comala">Comala: Pueblo Blanco y Café</option>
+                <option value="manzanillo">Manzanillo: Sol y Pacífico</option>
+                <option value="volcanes">Volcán de Fuego y Nevado</option>
+                <option value="cuyutlan">Cuyutlán: La Ola Verde</option>
+                <option value="centro">Centro Histórico de Colima</option>
+                <option value="lagunas">Ruta de las Lagunas (Carrizalillos)</option>
+                <option value="tecoman">Tecomán y Boca de Pascuales</option>
+                <option value="arqueologia">Zonas Arqueológicas (La Campana)</option>
+                <option value="coquimatlan">Coquimatlán (Los Amiales)</option>
+            </select>
+        </div>
+
+        <div class="fila-campos">
+            <div class="campo">
+                <label for="inputPersonas"><strong>2. Número de personas:</strong></label>
+                <input type="number" id="inputPersonas" min="1" max="20" value="2">
+            </div>
+
+            <div class="campo">
+                <label for="inputNoches"><strong>3. Noches de hospedaje:</strong></label>
+                <input type="number" id="inputNoches" min="0" max="30" value="1">
+            </div>
+        </div>
+
+        <div class="fila-campos">
+            <div class="campo">
+                <label for="selectPlan"><strong>4. Estilo de viaje (comidas y hotel):</strong></label>
+                <select id="selectPlan">
+                    <option value="economico">Económico (fondas y posada / campismo)</option>
+                    <option value="intermedio" selected>Intermedio (restaurantes y hotel 3★)</option>
+                    <option value="premium">Confort (restaurantes top y resort / cabaña)</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="inputRendimiento"><strong>5. Rendimiento de tu auto (km/litro):</strong></label>
+                <input type="number" id="inputRendimiento" min="5" max="30" value="12">
+            </div>
+        </div>
+
+        <button id="btnUbicacion" class="btn-calcular">Usar mi ubicación y calcular presupuesto</button>
+
+        <div id="resultadoBox" class="resultado-box">
+            <p id="estadoUbicacion">Completa los datos y presiona el botón para calcular desde tu ubicación.</p>
+            <div id="datosViaje"></div>
+        </div>
+
+        <div class="volver">
+            <a href="index.html">Volver al inicio</a>
+        </div>
+    </main>
+
+    <script src="presupuesto.js"></script>
+</body>
+</html>
